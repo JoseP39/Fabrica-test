@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fábrica de Preguntas</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <h1>Fábrica de preguntas legales</h1>
+      <p class="subtitle">Genera preguntas en JSON a partir de un texto legal con control estricto de evidencia.</p>
+
+      <section class="grid">
+        <label class="panel">
+          <span>Texto legal fuente</span>
+          <textarea id="legalText" placeholder="Pega aquí el texto legal..."></textarea>
+        </label>
+
+        <label class="panel">
+          <span>Formato de salida (instrucciones)</span>
+          <textarea id="outputFormat" placeholder='Ejemplo: [{"pregunta":"...","tipo":"abierta"}]'></textarea>
+        </label>
+
+        <label class="panel full">
+          <span>Prompt de la IA (se ejecuta de forma estricta)</span>
+          <textarea id="customPrompt" placeholder="Indica el estilo de preguntas, dificultad, etc."></textarea>
+        </label>
+
+        <label class="panel full">
+          <span>Preguntas generadas acumuladas (.json)</span>
+          <textarea id="jsonAccumulator" class="code" readonly placeholder="Aquí aparecerá el JSON acumulado..."></textarea>
+        </label>
+      </section>
+
+      <section class="controls">
+        <label>
+          API key
+          <input id="apiKey" type="password" placeholder="sk-..." autocomplete="off" />
+        </label>
+        <label>
+          Modelo
+          <input id="model" type="text" value="gpt-4.1-mini" />
+        </label>
+        <button id="generateBtn">Generar preguntas</button>
+        <button id="clearBtn" class="ghost">Limpiar acumulado</button>
+      </section>
+
+      <p id="status" class="status" aria-live="polite"></p>
+    </main>
+
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>
